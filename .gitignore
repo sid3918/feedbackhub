@@ -1,0 +1,15 @@
+# Secrets: never upload
+.env
+*.env
+
+# Personal practice files
+practice/
+
+# Dependencies and build output
+node_modules/
+target/
+dist/
+
+# Editor and OS files
+.idea/
+.DS_Store
