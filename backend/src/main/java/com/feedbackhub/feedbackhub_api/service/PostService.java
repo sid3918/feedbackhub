@@ -1,6 +1,6 @@
 package com.feedbackhub.feedbackhub_api.service;
 
-import com.feedbackhub.feedbackhub_api.model.Post;
+import com.feedbackhub.feedbackhub_api.entity.Post;
 import com.feedbackhub.feedbackhub_api.repository.PostRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -18,7 +18,7 @@ public class PostService {
         return postRepository.findAll();
     }
 
-    public Post getPostById(int id) {
+    public Post getPostById(Long id) {
         return postRepository.findById(id)
                 .orElseThrow(() -> new PostNotFoundException(id));
     }

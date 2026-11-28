@@ -1,6 +1,6 @@
 package com.feedbackhub.feedbackhub_api.controller;
 
-import com.feedbackhub.feedbackhub_api.model.Post;
+import com.feedbackhub.feedbackhub_api.entity.Post;
 import com.feedbackhub.feedbackhub_api.service.PostService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,7 +24,7 @@ public class PostController {
     }
 
     @GetMapping("/{id}")
-    public Post getPostById(@PathVariable int id) {
+    public Post getPostById(@PathVariable Long id) {
         return postService.getPostById(id);
     }
 }

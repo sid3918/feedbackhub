@@ -1,10 +1,7 @@
 package com.feedbackhub.feedbackhub_api.repository;
 
-import com.feedbackhub.feedbackhub_api.model.Post;
-import java.util.List;
-import java.util.Optional;
+import com.feedbackhub.feedbackhub_api.entity.Post;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface PostRepository {
-    List<Post> findAll();
-    Optional<Post> findById(int id);
+public interface PostRepository extends JpaRepository<Post, Long> {
 }
