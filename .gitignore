@@ -13,3 +13,4 @@ dist/
 # Editor and OS files
 .idea/
 .DS_Store
+.vscode/
