@@ -9,6 +9,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.LocalDateTime;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
 @Table(name = "posts")
@@ -38,14 +40,34 @@ public class Post {
     @Column(name = "vote_count", nullable = false)
     private int voteCount;
 
-    @Column(name = "created_at", insertable = false, updatable = false)
+    @CreationTimestamp
+    @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
-    @Column(name = "updated_at", insertable = false, updatable = false)
+    @UpdateTimestamp
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
     // JPA requires a no-argument constructor
     protected Post() {
+    }
+
+    public Post(Long boardId, Long authorId, String title, String description) {
+        this.boardId = boardId;
+        this.authorId = authorId;
+        this.title = title;
+        this.description = description;
+        this.status = PostStatus.OPEN;
+        this.voteCount = 0;
+    }
+
+    public void updateDetails(String title, String description) {
+        this.title = title;
+        this.description = description;
+    }
+
+    public void changeStatus(PostStatus status) {
+        this.status = status;
     }
 
     public Long getId() { return id; }
